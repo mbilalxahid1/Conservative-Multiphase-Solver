@@ -1,9 +1,13 @@
-# Results
+## Key results
 
-Key results of the benchmark cases. The setup of each case is described in [`Benchmark Cases`](../Benchmark%20Cases).
+**Conservation.** Bubble mass and energy during the shock-induced bubble collapse, with and without the conservation method.
 
-| Figure | What it shows |
-|---|---|
-| `conservation_error.png` | Bubble mass and energy during the shock-induced bubble collapse, with and without the conservation method |
-| `bubble_collapse.png` | Collapse of an air bubble in water after a shock wave hits it |
-| `shock_tube.png` | Shock tube: numerical solution compared with the exact solution |
+<img src="Key%20Results/conservation_error.png" width="650">
+
+**Shock-induced bubble collapse.** A shock wave in water collapses an air bubble.
+
+<img src="Key%20Results/bubble_collapse.png" width="650">
+
+**Shock tube.** Numerical solution compared with the exact solution.
+
+<img src="Key%20Results/shock_tube.png" width="650">
