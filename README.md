@@ -8,6 +8,18 @@ A finite-volume solver in Python for compressible multiphase flows, focusing on 
 
 When a bubble grows or collapses, its wall moves across the cells of the mesh. In many sharp-interface methods, the cells on the two sides of the wall exchange unequal amounts of mass, momentum, and energy, and these errors build up over time. This repository provides methods that correct these errors, and benchmark cases to test them.
 
+## Key results
+
+**Shock-induced bubble collapse.** A shock wave in water collapses an air bubble. Colors show the pressure and the white line is the bubble surface. In each picture, the upper half is computed with the new conservative method and the lower half with the original FIVER method. [Watch the video](Key%20Results/Media2.mp4)
+
+<img src="Key%20Results/bubble_collapse.png" width="850">
+
+**Conservation of mass and energy in the same case.** Total mass and total energy should stay constant. With the original method they drift away from their initial values, and with the new method they stay close to them. The errors are divided by the initial mass or energy of the bubble, which is very small compared with that of the surrounding water, so values far above 1 are possible.
+
+<img src="Key%20Results/Picture4.png" width="420"> <img src="Key%20Results/Picture5.png" width="420">
+
+More figures and videos are in [`Key Results`](Key%20Results).
+
 ## Repository contents
 
 | Folder | Contents |
@@ -15,6 +27,7 @@ When a bubble grows or collapses, its wall moves across the cells of the mesh. I
 | [`1D Solver`](1D%20Solver) | 1D solver: main script `run_case_spyder.py`, solver modules in `models`, and case files |
 | [`2D Solver`](2D%20Solver) | 2D solver: main script `run_case_2d.py`, solver modules in `models`, case files, and verification scripts |
 | [`Benchmark Cases`](Benchmark%20Cases) | Setup, initial conditions, and references of all benchmark and test cases |
+| [`Key Results`](Key%20Results) | Result figures and videos |
 
 ## Methods
 
