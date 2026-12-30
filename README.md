@@ -14,9 +14,9 @@ When a bubble grows or collapses, its wall moves across the cells of the mesh. I
 
 <img src="Key%20Results/bubble_collapse.png" width="850">
 
-**Conservation of mass and energy in the same case.** Total mass and total energy should stay constant. With the original method they drift away from their initial values, and with the new method they stay close to them. The errors are divided by the initial mass or energy of the bubble, which is very small compared with that of the surrounding water, so values far above 1 are possible.
+**Conservation of mass and energy in the same case.** With the original method, the error in the mass of the bubble averages about 80% after the collapse (left). With the new method, it stays close to zero. The total energy of water and air (right) should stay constant; it drifts away with the original method and stays close to its initial value with the new method. The energy error is divided by the initial energy of the bubble, which is very small compared with that of the surrounding water, so values far above 1 are possible.
 
-<img src="Key%20Results/Picture4.png" width="420"> <img src="Key%20Results/Picture5.png" width="420">
+<img src="Key%20Results/bubble_mass_error.png" width="420"> <img src="Key%20Results/Picture5.png" width="420">
 
 More figures and videos are in [`Key Results`](Key%20Results).
 
