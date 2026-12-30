@@ -1,89 +1,47 @@
-# Conservative-Multiphase-Solver
+# Key Results
 
-A finite-volume solver in Python for compressible multiphase flows, focusing on cavitation and bubble dynamics. It tracks moving interfaces on a fixed mesh and uses a conservative Riemann-based formulation to improve mass and energy conservation in 1D and 2D simulations.
+These results compare the new conservative method with the original FIVER method, a sharp-interface finite volume method. The setup of each case is described in [`Benchmark Cases`](../Benchmark%20Cases).
 
-**Author:** Muhammad Bilal, Ph.D. candidate, Department of Aerospace and Ocean Engineering, Virginia Tech
+## 1. Shock-induced bubble collapse (2D)
 
-## Why conservation matters
+A shock wave in water collapses an air bubble. Colors show the pressure and the white line is the bubble surface. In each picture, the upper half is computed with the new method and the lower half with the original method.
 
-When a bubble grows or collapses, its wall moves across the cells of the mesh. In many sharp-interface methods, the cells on the two sides of the wall exchange unequal amounts of mass, momentum, and energy, and these errors build up over time. This repository provides methods that correct these errors, and benchmark cases to test them.
+<img src="bubble_collapse.png" width="850">
 
-## Key results
+Video: [`Media2.mp4`](Media2.mp4)
 
-**Shock-induced bubble collapse.** A shock wave in water collapses an air bubble. Colors show the pressure and the white line is the bubble surface. In each picture, the upper half is computed with the new conservative method and the lower half with the original FIVER method. [Watch the video](Key%20Results/Media2.mp4)
+**Total mass error.** The total mass of water and air should stay constant. The error is divided by the initial mass of the bubble.
 
-<img src="Key%20Results/bubble_collapse.png" width="850">
+<img src="Picture4.png" width="650">
 
-**Conservation of mass and energy in the same case.** Total mass and total energy should stay constant. With the original method they drift away from their initial values, and with the new method they stay close to them. The errors are divided by the initial mass or energy of the bubble, which is very small compared with that of the surrounding water, so values far above 1 are possible.
+**Total energy error.** The error is divided by the initial energy of the bubble.
 
-<img src="Key%20Results/Picture4.png" width="420"> <img src="Key%20Results/Picture5.png" width="420">
+<img src="Picture5.png" width="650">
 
-More figures and videos are in [`Key Results`](Key%20Results).
+The mass and energy of the bubble are very small compared with those of the surrounding water, so errors far above 1 are possible in these two figures.
 
-## Repository contents
+## 2. Expanding high-pressure slab (1D)
 
-| Folder | Contents |
-|---|---|
-| [`1D Solver`](1D%20Solver) | 1D solver: main script `run_case_spyder.py`, solver modules in `models`, and case files |
-| [`2D Solver`](2D%20Solver) | 2D solver: main script `run_case_2d.py`, solver modules in `models`, case files, and verification scripts |
-| [`Benchmark Cases`](Benchmark%20Cases) | Setup, initial conditions, and references of all benchmark and test cases |
-| [`Key Results`](Key%20Results) | Result figures and videos |
+A thin high-pressure region (material 2) expands in both directions. All quantities are non-dimensional.
 
-## Methods
+**Density at the end of the simulation.** The two methods give nearly the same density profile.
 
-When the interface crosses a cell, the state of that cell must be updated for its new material. The method is selected with `phase_change` in the case file:
+<img src="Picture1.png" width="650">
 
-| Option | Available in | Description |
-|---|---|---|
-| `Extrapolation` | 1D, 2D | Standard update from neighboring cells of the same material |
-| `Conservation` | 1D | Records the flux mismatch at the interface and uses it to correct the crossed cell |
-| `Relaxation` | 1D | Applies the recorded correction over several time steps |
-| `Volume` | 1D, 2D | Tracks the conserved quantities of both materials inside the cells cut by the interface |
+**Mass error of material 2.** With the original method, the mass of the expanding material is wrong by up to about 16%. With the new method, it is conserved.
 
-The solver also uses a level-set description of the interface, two-material Riemann problems at the interface, the Noble-Abel stiffened-gas equation of state, and second-order Runge-Kutta time integration.
+<img src="Picture2.png" width="650">
 
-## How to run
+**Total mass error.** The error is divided by the initial mass of material 2.
 
-Requirements: Python 3 with NumPy, Numba, and Matplotlib.
+<img src="Picture3.png" width="650">
 
-```bash
-pip install numpy numba matplotlib
-```
+## 3. Expansion of a high-pressure region (1D video)
 
-**1D.** Choose the case in the line `from case_1D_expanding_slab import get_config` of `run_case_spyder.py`, then run:
+Pressure (Pa) while a high-pressure region expands into its low-pressure surroundings.
 
-```bash
-cd "1D Solver"
-python run_case_spyder.py
-```
+Video: [`Media1.mp4`](Media1.mp4)
 
-**2D test case** (moving circular interface, 32 x 32 cells):
+## Reference
 
-```bash
-cd "2D Solver"
-python run_volume_2d.py
-```
-
-**2D shock-induced bubble collapse** (520 x 520 cells, a long run intended for a multi-core machine):
-
-```bash
-cd "2D Solver"
-python run_case_2d.py
-```
-
-The results are written to the folder named in each case file and can be opened in ParaView.
-
-## Planned releases
-
-- Full set of benchmark and validation cases, with the journal article in preparation
-- Phase-transition model for cavitation
-- Reduced-order and machine-learning models trained on these simulations
-
-## Related work
-
-- M. Bilal, X. Zhao, P. Zhong, and K. Wang, "Enforcing Conservation in Sharp-Interface Finite Volume Methods for Multiphase Flows," 79th Annual Meeting of the APS Division of Fluid Dynamics, 2026. [Abstract](https://dfd-meeting.aps.org/dfd/2026/events/M44/1)
-- M. Bilal and A. Renganathan, "Convolutional regularized least squares framework for reduced-order modeling of transonic flows," *Physics of Fluids* 38, 036107 (2026). [Article](https://doi.org/10.1063/5.0314054), [code](https://github.com/csdlpsu/crls)
-
-## License
-
-GNU Affero General Public License v3.0. See [`LICENSE`](LICENSE).
+- C. Farhat, J.-F. Gerbeau, and A. Rallu, "FIVER: A finite volume method based on exact two-phase Riemann problems and sparse grids for multi-material flows with large density jumps," *Journal of Computational Physics* 231, 6360-6379 (2012). [doi:10.1016/j.jcp.2012.05.026](https://doi.org/10.1016/j.jcp.2012.05.026)
